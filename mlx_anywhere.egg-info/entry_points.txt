@@ -1,2 +1,0 @@
-[console_scripts]
-mlx-anywhere = mlx_anywhere.cli:main
