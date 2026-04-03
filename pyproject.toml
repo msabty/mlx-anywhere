@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlx-anywhere"
+version = "0.1.0"
+description = "Convert HuggingFace models to MLX format on any hardware — no Apple Silicon required"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "safetensors>=0.4",
+    "huggingface_hub>=0.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "mlx"]
+
+[project.scripts]
+mlx-anywhere = "mlx_anywhere.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mlx_anywhere*"]
